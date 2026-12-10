@@ -88,7 +88,7 @@ export default async function HomePage() {
           <div className="hero-enter relative mx-auto grid max-w-[1200px] grid-cols-1 items-center gap-10 px-5 py-14 sm:px-6 sm:py-20 lg:grid-cols-12 lg:gap-12 lg:px-8 lg:py-24">
             <div className="lg:col-span-6">
               <h1 className="font-display text-[46px] font-medium leading-[1.02] tracking-[-0.02em] text-[var(--highlight)] sm:text-[64px] lg:text-[74px]">
-                Katalog &amp; galeri kamera digital klasik.
+                Katalog dan galeri kamera digital beli.digicam
               </h1>
               <p className="mt-5 max-w-[480px] text-[15px] leading-[1.6] text-[var(--mist)]/80 sm:text-[16px]">
                 Telusuri kategori merek, rincian kelengkapan unit, dan arsip
