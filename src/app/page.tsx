@@ -35,31 +35,31 @@ export default async function HomePage() {
   const budgetTiers = [
     {
       index: "01",
-      label: "Di bawah Rp 1,5 Juta",
-      href: "/search?max_price=1500000&sort=price_asc",
-      count: allModels.filter((m) => (m.price ?? 0) <= 1_500_000).length,
+      label: "Di bawah Rp 500rb",
+      href: "/search?max_price=500000&sort=price_asc",
+      count: allModels.filter((m) => (m.price ?? 0) <= 500_000).length,
     },
     {
       index: "02",
-      label: "Rp 1,5 – 2,5 Juta",
-      href: "/search?min_price=1500000&max_price=2500000&sort=price_asc",
+      label: "Rp 500rb – 1 Juta",
+      href: "/search?min_price=500000&max_price=1000000&sort=price_asc",
       count: allModels.filter(
-        (m) => (m.price ?? 0) >= 1_500_000 && (m.price ?? 0) <= 2_500_000
+        (m) => (m.price ?? 0) >= 500_000 && (m.price ?? 0) <= 1_000_000
       ).length,
     },
     {
       index: "03",
-      label: "Rp 2,5 – 4 Juta",
-      href: "/search?min_price=2500000&max_price=4000000&sort=price_asc",
+      label: "Rp 1 – 1,5 Juta",
+      href: "/search?min_price=1000000&max_price=1500000&sort=price_asc",
       count: allModels.filter(
-        (m) => (m.price ?? 0) >= 2_500_000 && (m.price ?? 0) <= 4_000_000
+        (m) => (m.price ?? 0) >= 1_000_000 && (m.price ?? 0) <= 1_500_000
       ).length,
     },
     {
       index: "04",
-      label: "Kolektor (> Rp 4 Juta)",
-      href: "/search?min_price=4000000&sort=price_desc",
-      count: allModels.filter((m) => (m.price ?? 0) >= 4_000_000).length,
+      label: "> Rp 1,5 Juta",
+      href: "/search?min_price=1500000&sort=price_desc",
+      count: allModels.filter((m) => (m.price ?? 0) >= 1_500_000).length,
     },
   ];
 
