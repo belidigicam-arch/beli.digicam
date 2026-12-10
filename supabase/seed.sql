@@ -1,0 +1,282 @@
+-- beli·digicam seed data
+-- 6 classic brands, 9 digicam models with Rupiah price, Instagram links, defect notes, Sold Out state, and sample gallery photos
+
+INSERT INTO public.brands (id, slug, name, description, created_at)
+VALUES
+  ('11111111-1111-4111-8111-000000000001', 'canon', 'Canon', 'Seri IXUS metalik ultra-kompak dan PowerShot G-series dengan karakter warna hangat khas DIGIC.', '2026-01-01T08:00:00Z'),
+  ('11111111-1111-4111-8111-000000000002', 'sony', 'Sony', 'Lini Cyber-shot ikonik dengan optik Carl Zeiss Vario-Tessar dan desain bodi geser ultra-tipis.', '2026-01-01T08:01:00Z'),
+  ('11111111-1111-4111-8111-000000000003', 'fujifilm', 'Fujifilm', 'Kamera saku legendaris dengan sensor Super CCD dan X-Trans untuk reproduksi kulit dan low-light analog.', '2026-01-01T08:02:00Z'),
+  ('11111111-1111-4111-8111-000000000004', 'nikon', 'Nikon', 'Seri Coolpix ringkas dengan lensa NIKKOR tajam dan profil warna natural yang konsisten.', '2026-01-01T08:03:00Z'),
+  ('11111111-1111-4111-8111-000000000005', 'olympus', 'Olympus', 'Kamera kompak tangguh seri µ (Stylus) dengan bodi logam tahan benturan dan warna kontras khas.', '2026-01-01T08:04:00Z'),
+  ('11111111-1111-4111-8111-000000000006', 'ricoh', 'Ricoh', 'Kamera street photography beresolusi presisi dengan lensa prime 28mm yang cepat dan ergonomis.', '2026-01-01T08:05:00Z')
+ON CONFLICT (id) DO NOTHING;
+
+INSERT INTO public.models (id, brand_id, slug, name, summary, specs, included_items, is_new, is_featured, price, instagram_url, defect_notes, product_images, is_sold_out, hero_label, created_at)
+VALUES
+  (
+    '22222222-2222-4222-8222-000000000001',
+    '11111111-1111-4111-8111-000000000001',
+    'ixus-70',
+    'IXUS 70',
+    'Kamera saku ikonik bodi stainless steel brushed dengan jendela bidik optik dan tone warna CCD DIGIC III yang hangat.',
+    '{"sensor":"7.1 MP 1/2.5\" CCD","processor":"DIGIC III","lens":"35–105mm (eq.) f/2.8–4.9","iso":"ISO 80–1600","screen_storage":"2.5\" LCD · SD / SDHC","year":"2007","megapixels":"7.1 MP","highlight_spec":"7.1 MP CCD · 3x Optical Zoom"}'::jsonb,
+    '["Unit Kamera Canon IXUS 70 (Silver)","Baterai Original NB-4L","Charger Dinding CB-2LV","Wrist Strap Original","Kartu Memori SD 2 GB"]'::jsonb,
+    false,
+    true,
+    1850000,
+    'https://www.instagram.com/p/belidigicam-ixus70/',
+    '[{"id":"def-ixus70-1","image_url":"/api/demo-image/02","description":"Goresan halus pemakaian normal di sudut bawah bodi stainless steel, tidak memengaruhi fungsi maupun kerapatan bodi."},{"id":"def-ixus70-2","image_url":"/api/demo-image/03","description":"Sedikit tanda gesekan ringan pada cincin bezel luar lensa; elemen optik bersih tanpa jamur atau baret."}]'::jsonb,
+    '{"front":"/images/retro-silver-slim-3d-nobg.png"}'::jsonb,
+    false,
+    'Classic Pocket CCD',
+    '2026-01-02T08:00:00Z'
+  ),
+  (
+    '22222222-2222-4222-8222-000000000002',
+    '11111111-1111-4111-8111-000000000001',
+    'powershot-g7',
+    'PowerShot G7',
+    'Kamera rangefinder-style berbalut bodi magnesium hitam dengan dial ISO fisik dan optik 6x berstabilizer.',
+    '{"sensor":"10.0 MP 1/1.8\" CCD","processor":"DIGIC III","lens":"35–210mm (eq.) f/2.8–4.8 IS","iso":"ISO 80–1600","screen_storage":"2.5\" LCD · SD / SDHC","year":"2006","megapixels":"10.0 MP","highlight_spec":"10 MP 1/1.8\" CCD · Hot Shoe"}'::jsonb,
+    '["Unit Kamera Canon PowerShot G7","Baterai Original NB-2LH","Charger Canon CB-2LW","Neck Strap Kulit","Kartu Memori SD 4 GB"]'::jsonb,
+    true,
+    false,
+    3250000,
+    'https://www.instagram.com/p/belidigicam-powershot-g7/',
+    '[]'::jsonb,
+    '{}'::jsonb,
+    false,
+    'Prosumer Rangefinder',
+    '2026-01-03T08:00:00Z'
+  ),
+  (
+    '22222222-2222-4222-8222-000000000003',
+    '11111111-1111-4111-8111-000000000002',
+    'cyber-shot-dsc-w830',
+    'Cyber-shot DSC-W830',
+    'Digicam ultra-ringkas dengan lensa Carl Zeiss 8x zoom dan karakter flash Y2K yang sangat digemari.',
+    '{"sensor":"20.1 MP 1/2.3\" Super HAD CCD","processor":"BIONZ","lens":"25–200mm (eq.) f/3.3–6.3 Zeiss","iso":"ISO 80–3200","screen_storage":"2.7\" LCD · SD / Memory Stick","year":"2014","megapixels":"20.1 MP","highlight_spec":"20.1 MP CCD · Zeiss 8x Zoom"}'::jsonb,
+    '["Unit Kamera Sony Cyber-shot DSC-W830","Baterai NP-BN","Kabel Charger USB Multi","Wrist Strap Sony","SDHC Card 8 GB"]'::jsonb,
+    false,
+    false,
+    1450000,
+    'https://www.instagram.com/p/belidigicam-dsc-w830/',
+    '[]'::jsonb,
+    '{}'::jsonb,
+    false,
+    'Modern Classic CCD',
+    '2026-01-04T08:00:00Z'
+  ),
+  (
+    '22222222-2222-4222-8222-000000000004',
+    '11111111-1111-4111-8111-000000000002',
+    'cyber-shot-t70',
+    'Cyber-shot T70',
+    'Desain lens cover geser vertikal ikonik dengan layar sentuh lebar 3 inci dan optik periskop Carl Zeiss.',
+    '{"sensor":"8.1 MP 1/2.5\" Super HAD CCD","processor":"BIONZ","lens":"38–114mm (eq.) f/3.5–4.3 Zeiss","iso":"ISO 80–3200","screen_storage":"3.0\" Touch LCD · Memory Stick Duo","year":"2007","megapixels":"8.1 MP","highlight_spec":"8.1 MP CCD · Sliding Body"}'::jsonb,
+    '["Unit Kamera Sony Cyber-shot T70","Baterai NP-BD1","Charger BC-CSD","Stylus & Wrist Strap","Memory Stick Pro Duo 2 GB"]'::jsonb,
+    true,
+    false,
+    1950000,
+    'https://www.instagram.com/p/belidigicam-cybershot-t70/',
+    '[{"id":"def-t70-1","image_url":"/api/demo-image/09","description":"Sedikit aging kekuningan tipis di sudut kiri layar LCD saat menampilkan latar putih; hasil jepretan dan touchscreen 100% normal."}]'::jsonb,
+    '{}'::jsonb,
+    false,
+    'Ultra-Slim Slider',
+    '2026-01-05T08:00:00Z'
+  ),
+  (
+    '22222222-2222-4222-8222-000000000005',
+    '11111111-1111-4111-8111-000000000003',
+    'finepix-f31fd',
+    'FinePix F31fd',
+    'Kolektor favorit dengan sensor Super CCD HR VI generasi emas yang terkenal bersih pada ISO tinggi dan tone organik.',
+    '{"sensor":"6.3 MP 1/1.7\" Super CCD HR VI","processor":"RP Processor II","lens":"36–108mm (eq.) f/2.8–5.0","iso":"ISO 100–3200","screen_storage":"2.5\" LCD · xD-Picture Card","year":"2006","megapixels":"6.3 MP","highlight_spec":"Super CCD HR · ISO 3200 Clean"}'::jsonb,
+    '["Unit Kamera Fujifilm FinePix F31fd","Baterai NP-95","Adapter Charger AC-5VX","Wrist Strap Fujifilm","xD-Picture Card 1 GB"]'::jsonb,
+    false,
+    false,
+    2650000,
+    'https://www.instagram.com/p/belidigicam-finepix-f31fd/',
+    '[{"id":"def-f31fd-1","image_url":"/api/demo-image/11","description":"Tutup karet port USB sedikit mengeras karena faktor usia dan terdapat baret mikro di pelat bawah dekat lubang tripod."}]'::jsonb,
+    '{}'::jsonb,
+    false,
+    'Super CCD Legend',
+    '2026-01-06T08:00:00Z'
+  ),
+  (
+    '22222222-2222-4222-8222-000000000006',
+    '11111111-1111-4111-8111-000000000003',
+    'xq1',
+    'XQ1',
+    'Kamera saku premium berbalut aluminium matte dengan sensor X-Trans CMOS II 2/3 inci dan cincin kontrol lensa f/1.8.',
+    '{"sensor":"12.0 MP 2/3\" X-Trans CMOS II","processor":"EXR Processor II","lens":"25–100mm (eq.) f/1.8–4.9","iso":"ISO 100–12800","screen_storage":"3.0\" LCD · SD / SDXC","year":"2013","megapixels":"12.0 MP","highlight_spec":"X-Trans II · Lens f/1.8 Bright"}'::jsonb,
+    '["Unit Kamera Fujifilm XQ1 (Silver)","Baterai NP-48","Adapter & Kabel USB","Hand Strap Original","SDHC Card 16 GB"]'::jsonb,
+    true,
+    false,
+    3950000,
+    'https://www.instagram.com/p/belidigicam-fujifilm-xq1/',
+    '[]'::jsonb,
+    '{}'::jsonb,
+    false,
+    'X-Trans Pocket',
+    '2026-01-07T08:00:00Z'
+  ),
+  (
+    '22222222-2222-4222-8222-000000000007',
+    '11111111-1111-4111-8111-000000000004',
+    'coolpix-s3700',
+    'Coolpix S3700',
+    'Kamera saku ramping dengan balutan aluminium elegan, lensa NIKKOR 8x zoom, dan hasil flash malam yang jernih.',
+    '{"sensor":"20.1 MP 1/2.3\" CCD","processor":"EXPEED C2","lens":"25–200mm (eq.) f/3.7–6.6 NIKKOR","iso":"ISO 80–3200","screen_storage":"2.7\" LCD · SD / SDHC","year":"2015","megapixels":"20.1 MP","highlight_spec":"20.1 MP CCD · NIKKOR 8x"}'::jsonb,
+    '["Unit Kamera Nikon Coolpix S3700","Baterai EN-EL19","Adapter Charging EH-70P","Wrist Strap Nikon","SDHC Card 8 GB"]'::jsonb,
+    false,
+    false,
+    1150000,
+    'https://www.instagram.com/p/belidigicam-coolpix-s3700/',
+    '[]'::jsonb,
+    '{}'::jsonb,
+    true,
+    'Slim Aluminium CCD',
+    '2026-01-08T08:00:00Z'
+  ),
+  (
+    '22222222-2222-4222-8222-000000000008',
+    '11111111-1111-4111-8111-000000000005',
+    'mu-1030-sw',
+    'µ 1030 SW',
+    'Kamera tahan air, tahan beku, dan tahan jatuh berbalut baja tahan karat dengan karakter warna khas Olympus.',
+    '{"sensor":"10.1 MP 1/2.33\" CCD","processor":"TruePic III","lens":"28–102mm (eq.) f/3.5–5.1","iso":"ISO 80–1600","screen_storage":"2.7\" HyperCrystal II · xD / microSD","year":"2008","megapixels":"10.1 MP","highlight_spec":"10.1 MP CCD · Shock/Waterproof"}'::jsonb,
+    '["Unit Kamera Olympus µ 1030 SW","Baterai LI-50B","Charger LI-50C","Adapter microSD MASD-1","xD-Picture Card 2 GB"]'::jsonb,
+    true,
+    false,
+    1650000,
+    'https://www.instagram.com/p/belidigicam-olympus-1030sw/',
+    '[]'::jsonb,
+    '{}'::jsonb,
+    false,
+    'All-Weather Steel',
+    '2026-01-09T08:00:00Z'
+  ),
+  (
+    '22222222-2222-4222-8222-000000000009',
+    '11111111-1111-4111-8111-000000000006',
+    'gr-digital-ii',
+    'GR Digital II',
+    'Ikon fotografi jalanan dengan bodi magnesium kompak, lensa fix 28mm f/2.4 yang sangat tajam, dan monokrom berkarakter.',
+    '{"sensor":"10.0 MP 1/1.75\" CCD","processor":"GR Engine II","lens":"28mm (eq.) f/2.4 Prime GR Lens","iso":"ISO 80–1600","screen_storage":"2.7\" LCD · SD / SDHC (RAW DNG)","year":"2007","megapixels":"10.0 MP","highlight_spec":"28mm f/2.4 Prime · RAW DNG"}'::jsonb,
+    '["Unit Kamera Ricoh GR Digital II","Baterai DB-60","Charger BJ-6","Wrist Strap Ricoh","SDHC Card 4 GB"]'::jsonb,
+    false,
+    false,
+    4850000,
+    'https://www.instagram.com/p/belidigicam-ricoh-grd2/',
+    '[]'::jsonb,
+    '{}'::jsonb,
+    false,
+    'Street Monochrome',
+    '2026-01-10T08:00:00Z'
+  )
+ON CONFLICT (id) DO NOTHING;
+
+INSERT INTO public.gallery (id, model_id, image_url, title, description, exif, category_tag, created_at)
+VALUES
+  (
+    '33333333-3333-4333-8333-000000000001',
+    '22222222-2222-4222-8222-000000000001',
+    '/api/demo-image/01',
+    'Sore di Kawasan Kota Tua',
+    'Cahaya keemasan sore hari menangkap tekstur fasad kolonial dengan kontras lembut khas sensor CCD 7.1 MP.',
+    '{"focal":"35mm","aperture":"f/2.8","shutter":"1/320s","iso":"ISO 80"}'::jsonb,
+    'Street',
+    '2026-01-11T09:00:00Z'
+  ),
+  (
+    '33333333-3333-4333-8333-000000000002',
+    '22222222-2222-4222-8222-000000000001',
+    '/api/demo-image/02',
+    'Kafe Sudut Jalan Pagi',
+    'Warna hangat dan highlight lembut pada pantulan kaca jendela kedai kopi dengan profil warna bawaan DIGIC III.',
+    '{"focal":"42mm","aperture":"f/3.5","shutter":"1/160s","iso":"ISO 100"}'::jsonb,
+    'Arsitektur',
+    '2026-01-11T09:05:00Z'
+  ),
+  (
+    '33333333-3333-4333-8333-000000000003',
+    '22222222-2222-4222-8222-000000000002',
+    '/api/demo-image/05',
+    'Stasiun Senja',
+    'Detail tajam pada garis arsitektur stasiun kereta dengan reproduksi warna merah dan biru yang matang.',
+    '{"focal":"50mm","aperture":"f/3.2","shutter":"1/250s","iso":"ISO 80"}'::jsonb,
+    'Street',
+    '2026-01-11T09:10:00Z'
+  ),
+  (
+    '33333333-3333-4333-8333-000000000004',
+    '22222222-2222-4222-8222-000000000003',
+    '/api/demo-image/07',
+    'Flash Malam di Jalan Braga',
+    'Karakter flash langsung Y2K yang memisahkan subjek dari latar malam kota.',
+    '{"focal":"28mm","aperture":"f/3.3","shutter":"1/60s","iso":"ISO 400"}'::jsonb,
+    'Malam',
+    '2026-01-11T09:15:00Z'
+  ),
+  (
+    '33333333-3333-4333-8333-000000000005',
+    '22222222-2222-4222-8222-000000000004',
+    '/api/demo-image/09',
+    'Pantulan Neon Hujan',
+    'Warna dingin khas optik Carl Zeiss saat memotret aspal basah selepas hujan.',
+    '{"focal":"38mm","aperture":"f/3.5","shutter":"1/80s","iso":"ISO 200"}'::jsonb,
+    'Malam',
+    '2026-01-11T09:20:00Z'
+  ),
+  (
+    '33333333-3333-4333-8333-000000000006',
+    '22222222-2222-4222-8222-000000000005',
+    '/api/demo-image/11',
+    'Lampu Pasar Malam',
+    'Performa low-light bersih di ISO 800 dengan grain organik khas Super CCD Fujifilm.',
+    '{"focal":"36mm","aperture":"f/2.8","shutter":"1/100s","iso":"ISO 800"}'::jsonb,
+    'Malam',
+    '2026-01-11T09:25:00Z'
+  ),
+  (
+    '33333333-3333-4333-8333-000000000007',
+    '22222222-2222-4222-8222-000000000006',
+    '/api/demo-image/13',
+    'Potret Jendela Studio',
+    'Bukaan lebar f/1.8 memberikan pemisahan latar yang halus dengan simulasi warna Provia.',
+    '{"focal":"25mm","aperture":"f/1.8","shutter":"1/500s","iso":"ISO 100"}'::jsonb,
+    'Potret',
+    '2026-01-11T09:30:00Z'
+  ),
+  (
+    '33333333-3333-4333-8333-000000000008',
+    '22222222-2222-4222-8222-000000000007',
+    '/api/demo-image/15',
+    'Taman Kota Siang Hari',
+    'Warna hijau dedaunan yang natural dan bersih dengan lensa NIKKOR.',
+    '{"focal":"25mm","aperture":"f/3.7","shutter":"1/400s","iso":"ISO 80"}'::jsonb,
+    'Alam',
+    '2026-01-11T09:35:00Z'
+  ),
+  (
+    '33333333-3333-4333-8333-000000000009',
+    '22222222-2222-4222-8222-000000000008',
+    '/api/demo-image/17',
+    'Pesisir Karang Pagi',
+    'Gradasi biru laut yang pekat dan kontras khas Olympus meski di bawah terik matahari.',
+    '{"focal":"28mm","aperture":"f/3.5","shutter":"1/640s","iso":"ISO 80"}'::jsonb,
+    'Alam',
+    '2026-01-11T09:40:00Z'
+  ),
+  (
+    '33333333-3333-4333-8333-000000000010',
+    '22222222-2222-4222-8222-000000000009',
+    '/api/demo-image/19',
+    'Bayangan Trotoar Monokrom',
+    'Mode hitam putih high-contrast langsung dari kamera dengan ketajaman penuh lensa 28mm f/2.4.',
+    '{"focal":"28mm","aperture":"f/4.0","shutter":"1/500s","iso":"ISO 100"}'::jsonb,
+    'Monokrom',
+    '2026-01-11T09:45:00Z'
+  )
+ON CONFLICT (id) DO NOTHING;
