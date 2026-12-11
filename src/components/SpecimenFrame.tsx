@@ -32,7 +32,7 @@ export function SpecimenFrame({
     setImgError(false);
   }, [src]);
 
-  const resolvedFit = fit ?? (variant === "camera" ? "contain" : "cover");
+  const resolvedFit = fit ?? "cover";
   const isDark = tone === "dark";
 
   const hasValidSrc =

@@ -1084,7 +1084,7 @@ export function AdminModelFormClient({
                           <img
                             src={currentUrl}
                             alt={`Foto produk ${angle.label}`}
-                            className="h-full w-full object-contain p-2"
+                            className="h-full w-full object-cover"
                           />
                         </>
                       ) : (
