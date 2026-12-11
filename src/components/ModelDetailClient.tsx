@@ -93,7 +93,7 @@ export function ModelDetailClient({
               label={`${model.name.toUpperCase()} · ${currentAngle.detail}`}
               variant="camera"
               tone="light"
-              aspectClassName="aspect-[4/3]"
+              aspectClassName="aspect-[4/5]"
               className="rounded-[14px]"
             />
           </div>
@@ -114,7 +114,7 @@ export function ModelDetailClient({
                   }`}
                 >
                   {angleSrc && (
-                    <div className="h-8 w-12 overflow-hidden rounded-[6px] border border-[#151618]/10 bg-white/80">
+                    <div className="h-10 w-8 overflow-hidden rounded-[6px] border border-[#151618]/10 bg-white/80">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img
                         src={angleSrc}
@@ -308,7 +308,7 @@ export function ModelDetailClient({
                           label={`MINUS ${String(idx + 1).padStart(2, "0")}`}
                           variant="photo"
                           tone="light"
-                          aspectClassName="aspect-[4/3]"
+                          aspectClassName="aspect-[4/5]"
                         />
                       </div>
                     )}

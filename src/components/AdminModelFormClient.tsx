@@ -1077,7 +1077,7 @@ export function AdminModelFormClient({
                       )}
                     </div>
 
-                    <div className="relative mt-3 aspect-[4/3] overflow-hidden rounded-[10px] border border-[#151618]/10 bg-gradient-to-b from-[#F2F4F5] to-[#DCE0E3]">
+                    <div className="relative mt-3 aspect-[4/5] overflow-hidden rounded-[10px] border border-[#151618]/10 bg-gradient-to-b from-[#F2F4F5] to-[#DCE0E3]">
                       {currentUrl ? (
                         <>
                           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -1225,7 +1225,7 @@ export function AdminModelFormClient({
                 >
                   {/* Thumbnail + Upload Trigger */}
                   <div className="w-full shrink-0 sm:w-[168px]">
-                    <div className="relative aspect-[4/3] overflow-hidden rounded-[10px] border border-[#151618]/12 bg-[#E4E7EA]">
+                    <div className="relative aspect-[4/5] overflow-hidden rounded-[10px] border border-[#151618]/12 bg-[#E4E7EA]">
                       {note.image_url ? (
                         <>
                           {/* eslint-disable-next-line @next/next/no-img-element */}

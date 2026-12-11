@@ -213,8 +213,13 @@ export default async function HomePage() {
                       alt={featuredFullName}
                       label={featuredFullName.toUpperCase()}
                       variant="camera"
+                      fit={
+                        featuredDetail.model.product_images?.front
+                          ? "cover"
+                          : "contain"
+                      }
                       tone="dark"
-                      aspectClassName="aspect-[4/3]"
+                      aspectClassName="aspect-[4/5]"
                     />
                   </div>
 

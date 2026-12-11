@@ -63,7 +63,7 @@ export function ModelCard({
           sublabel={model.hero_label}
           variant="camera"
           tone={tone}
-          aspectClassName="aspect-[4/3]"
+          aspectClassName="aspect-[4/5]"
         />
       </div>
 
