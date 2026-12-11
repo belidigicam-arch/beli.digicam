@@ -262,7 +262,7 @@ export default async function HomePage() {
                     {formatRupiah(featuredDetail.model.price)}
                   </p>
 
-                  <p className="mt-4 text-[15px] leading-[1.6] text-[var(--mist)]">
+                  <p className="mt-4 whitespace-pre-line text-[15px] leading-[1.6] text-[var(--mist)]">
                     {featuredDetail.model.summary}
                   </p>
 

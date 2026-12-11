@@ -168,7 +168,7 @@ export function ModelDetailClient({
               )}
             </div>
 
-            <p className="mt-3 text-[15px] leading-[1.6] text-[var(--charcoal)]">
+            <p className="mt-3 whitespace-pre-line text-[15px] leading-[1.6] text-[var(--charcoal)]">
               {model.summary}
             </p>
 
@@ -318,7 +318,7 @@ export function ModelDetailClient({
                         strokeWidth={1.7}
                         aria-hidden="true"
                       />
-                      <p>{note.description}</p>
+                      <p className="whitespace-pre-line">{note.description}</p>
                     </div>
                   </div>
                 ))}
