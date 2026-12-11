@@ -1393,7 +1393,7 @@ export function AdminModelFormClient({
                     <X className="h-3.5 w-3.5" />
                   </button>
 
-                  <div className="aspect-[16/10] overflow-hidden rounded-[10px] bg-[#ECEEF2]">
+                  <div className="aspect-[3/4] overflow-hidden rounded-[10px] bg-[#ECEEF2]">
                     {photo.image_url ? (
                       /* eslint-disable-next-line @next/next/no-img-element */
                       <img

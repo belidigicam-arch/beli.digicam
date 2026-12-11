@@ -97,7 +97,7 @@ export function GalleryLightbox({
             sublabel="ORIGINAL JPEG · TANPA FILTER"
             variant="photo"
             tone="dark"
-            aspectClassName="aspect-[16/10]"
+            aspectClassName="aspect-[3/4] mx-auto max-h-[70vh]"
             className="rounded-none border-0"
           />
 
@@ -297,7 +297,7 @@ export function GalleryExplorer({
                   sublabel={item.category_tag || item.model_name}
                   variant="photo"
                   tone="dark"
-                  aspectClassName="aspect-[4/3]"
+                  aspectClassName="aspect-[3/4]"
                 />
                 <div className="mt-3 px-1 pb-1">
                   <div className="flex items-center justify-between gap-2">

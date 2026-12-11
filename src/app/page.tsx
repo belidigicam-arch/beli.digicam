@@ -236,7 +236,7 @@ export default async function HomePage() {
                             label={`SAMPEL ${String(idx + 1).padStart(2, "0")}`}
                             variant="photo"
                             tone="dark"
-                            aspectClassName="aspect-[16/10]"
+                            aspectClassName="aspect-[3/4]"
                           />
                           <p className="mt-2 truncate px-0.5 text-[12px] font-medium text-[var(--highlight)]">
                             {shot.title}
@@ -411,7 +411,7 @@ export default async function HomePage() {
                         variant="photo"
                         tone="dark"
                         aspectClassName={
-                          isLead ? "aspect-[4/3] md:h-full md:min-h-[320px]" : "aspect-[4/3]"
+                          isLead ? "aspect-[3/4] md:h-full md:min-h-[360px]" : "aspect-[3/4]"
                         }
                         className="flex-1"
                       />

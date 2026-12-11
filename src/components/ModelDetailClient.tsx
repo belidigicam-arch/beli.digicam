@@ -366,7 +366,7 @@ export function ModelDetailClient({
                     label={`SAMPEL ${num} · ${(photo.category_tag || "SAMPLE").toUpperCase()}`}
                     variant="photo"
                     tone="light"
-                    aspectClassName="aspect-[4/3]"
+                    aspectClassName="aspect-[3/4]"
                   />
                   <div className="mt-3 px-0.5">
                     <p className="line-clamp-1 text-[14px] font-semibold text-[var(--obsidian)]">
