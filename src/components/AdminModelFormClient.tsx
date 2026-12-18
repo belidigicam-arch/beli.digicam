@@ -78,9 +78,63 @@ interface AdminModelFormClientProps {
   userEmail?: string;
 }
 
+const VERCEL_SAFE_UPLOAD_BYTES = Math.floor(3.8 * 1024 * 1024);
+
 function formatSizeMb(bytes: number): string {
   if (!bytes) return "0 MB";
   return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+}
+
+/**
+ * Compresses/resizes large images (> 3.8 MB) in the browser before uploading
+ * so requests stay under Vercel's 4.5 MB serverless payload limit.
+ */
+async function prepareImageForUpload(file: File): Promise<File> {
+  if (file.size <= VERCEL_SAFE_UPLOAD_BYTES) {
+    return file;
+  }
+
+  const objectUrl = URL.createObjectURL(file);
+  try {
+    const img = await new Promise<HTMLImageElement>((resolve, reject) => {
+      const el = new Image();
+      el.onload = () => resolve(el);
+      el.onerror = () => reject(new Error("Gagal membaca gambar."));
+      el.src = objectUrl;
+    });
+
+    const maxEdge = 2400;
+    const scale = Math.min(1, maxEdge / Math.max(img.width || 1, img.height || 1));
+    const width = Math.max(1, Math.round(img.width * scale));
+    const height = Math.max(1, Math.round(img.height * scale));
+
+    const canvas = document.createElement("canvas");
+    canvas.width = width;
+    canvas.height = height;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return file;
+
+    ctx.drawImage(img, 0, 0, width, height);
+
+    for (const quality of [0.88, 0.76, 0.64]) {
+      const blob = await new Promise<Blob | null>((resolve) =>
+        canvas.toBlob(resolve, "image/jpeg", quality)
+      );
+      if (blob && (blob.size <= VERCEL_SAFE_UPLOAD_BYTES || quality === 0.64)) {
+        const baseName = file.name.replace(/\.[^.]+$/, "") || "photo";
+        return new File([blob], `${baseName}.jpg`, {
+          type: "image/jpeg",
+          lastModified: Date.now(),
+        });
+      }
+    }
+
+    return file;
+  } catch {
+    return file;
+  } finally {
+    URL.revokeObjectURL(objectUrl);
+  }
 }
 
 export function AdminModelFormClient({
@@ -231,8 +285,9 @@ export function AdminModelFormClient({
     }));
 
     try {
+      const uploadFile = await prepareImageForUpload(file);
       const formData = new FormData();
-      formData.append("file", file);
+      formData.append("file", uploadFile);
       const res = await fetch("/api/admin/upload", {
         method: "POST",
         credentials: "include",
@@ -247,7 +302,10 @@ export function AdminModelFormClient({
           ...prev,
           [angleKey]: {
             uploading: false,
-            error: data?.error || "Gagal mengunggah foto sudut produk.",
+            error:
+              res.status === 413
+                ? "Ukuran foto terlalu besar untuk server (maks. 4,5 MB)."
+                : data?.error || "Gagal mengunggah foto sudut produk.",
           },
         }));
         return;
@@ -343,8 +401,9 @@ export function AdminModelFormClient({
     );
 
     try {
+      const uploadFile = await prepareImageForUpload(file);
       const formData = new FormData();
-      formData.append("file", file);
+      formData.append("file", uploadFile);
       const res = await fetch("/api/admin/upload", {
         method: "POST",
         credentials: "include",
@@ -361,7 +420,10 @@ export function AdminModelFormClient({
               ? {
                   ...n,
                   uploading: false,
-                  uploadError: data?.error || "Gagal mengunggah foto kondisi.",
+                  uploadError:
+                    res.status === 413
+                      ? "Ukuran foto terlalu besar untuk server (maks. 4,5 MB)."
+                      : data?.error || "Gagal mengunggah foto kondisi.",
                 }
               : n
           )
@@ -391,9 +453,10 @@ export function AdminModelFormClient({
     }
   }
 
-  function uploadSingleFile(file: File, localId: string) {
+  async function uploadSingleFile(file: File, localId: string) {
+    const uploadFile = await prepareImageForUpload(file);
     const formData = new FormData();
-    formData.append("file", file);
+    formData.append("file", uploadFile);
 
     const xhr = new XMLHttpRequest();
     xhr.open("POST", "/api/admin/upload");
@@ -409,6 +472,21 @@ export function AdminModelFormClient({
     };
 
     xhr.onload = () => {
+      if (xhr.status === 413) {
+        setPhotos((prev) =>
+          prev.map((p) =>
+            p.localId === localId
+              ? {
+                  ...p,
+                  status: "error",
+                  error: "Ukuran foto terlalu besar untuk server (maks. 4,5 MB).",
+                }
+              : p
+          )
+        );
+        return;
+      }
+
       try {
         const data = JSON.parse(xhr.responseText || "{}");
         if (xhr.status >= 200 && xhr.status < 300) {
