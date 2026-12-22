@@ -99,7 +99,7 @@ function normalizeProductImages(raw: unknown): ProductImages {
   }
   const rec = raw as Record<string, unknown>;
   const out: ProductImages = {};
-  for (const key of ["front", "back", "top", "bottom"] as const) {
+  for (const key of ["front", "back", "top", "bottom", "included"] as const) {
     const val = rec[key];
     if (typeof val === "string" && val.trim()) {
       out[key] = val.trim();

@@ -1020,7 +1020,7 @@ export function parsePriceFilterParams(
   };
 }
 
-const PRODUCT_IMAGE_ANGLES = ["front", "back", "top", "bottom"] as const;
+const PRODUCT_IMAGE_ANGLES = ["front", "back", "top", "bottom", "included"] as const;
 const PRODUCT_IMAGE_ANGLE_SET = new Set<string>(PRODUCT_IMAGE_ANGLES);
 
 function validateProductImages(
@@ -1034,7 +1034,7 @@ function validateProductImages(
     if (!PRODUCT_IMAGE_ANGLE_SET.has(key)) {
       return {
         ok: false,
-        error: `Sudut foto produk "${sanitizeText(key, 40)}" tidak valid. Gunakan front, back, top, atau bottom.`,
+        error: `Sudut foto produk "${sanitizeText(key, 40)}" tidak valid. Gunakan front, back, top, bottom, atau included.`,
       };
     }
   }

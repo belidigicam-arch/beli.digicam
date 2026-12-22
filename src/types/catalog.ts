@@ -47,6 +47,7 @@ export interface ProductImages {
   back?: string;
   top?: string;
   bottom?: string;
+  included?: string;
 }
 
 export interface CameraModel {

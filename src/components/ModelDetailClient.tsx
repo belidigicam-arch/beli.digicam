@@ -60,6 +60,7 @@ export function ModelDetailClient({
   const currentAngle =
     CAMERA_ANGLES.find((a) => a.id === activeAngle) ?? CAMERA_ANGLES[0];
   const currentSrc = model.product_images?.[currentAngle.field];
+  const includedImage = model.product_images?.included?.trim() || "";
 
   const specRows = [
     { label: "Sensor", value: model.specs.sensor },
@@ -248,26 +249,42 @@ export function ModelDetailClient({
               </span>
             </div>
 
-            {model.included_items.length === 0 ? (
+            {model.included_items.length === 0 && !includedImage ? (
               <p className="mt-3 text-[13px] text-[var(--charcoal)]">
                 Belum ada rincian kelengkapan unit.
               </p>
             ) : (
-              <ul className="mt-3.5 space-y-2.5">
-                {model.included_items.map((item, idx) => (
-                  <li
-                    key={`${item}-${idx}`}
-                    className="flex items-start gap-2.5 text-[14px] text-[var(--obsidian)]"
-                  >
-                    <Check
-                      className="mt-0.5 h-4 w-4 shrink-0 text-[var(--obsidian)]"
-                      strokeWidth={1.8}
-                      aria-hidden="true"
+              <div className="mt-3.5 flex flex-col gap-4 sm:flex-row sm:items-start">
+                {includedImage && (
+                  <div className="w-full shrink-0 sm:w-[180px]">
+                    <SpecimenFrame
+                      src={includedImage}
+                      alt={`${model.name} - Kelengkapan Unit`}
+                      label="KELENGKAPAN UNIT"
+                      variant="photo"
+                      tone="light"
+                      aspectClassName="aspect-[4/5]"
                     />
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
+                  </div>
+                )}
+                {model.included_items.length > 0 && (
+                  <ul className="flex-1 space-y-2.5">
+                    {model.included_items.map((item, idx) => (
+                      <li
+                        key={`${item}-${idx}`}
+                        className="flex items-start gap-2.5 text-[14px] text-[var(--obsidian)]"
+                      >
+                        <Check
+                          className="mt-0.5 h-4 w-4 shrink-0 text-[var(--obsidian)]"
+                          strokeWidth={1.8}
+                          aria-hidden="true"
+                        />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
             )}
           </section>
 

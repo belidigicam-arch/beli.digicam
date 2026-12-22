@@ -188,6 +188,7 @@ export function AdminModelFormClient({
     back: initialModel?.product_images?.back ?? "",
     top: initialModel?.product_images?.top ?? "",
     bottom: initialModel?.product_images?.bottom ?? "",
+    included: initialModel?.product_images?.included ?? "",
   }));
 
   const [angleUploadState, setAngleUploadState] = useState<
@@ -695,6 +696,10 @@ export function AdminModelFormClient({
       if (val) {
         cleanedProductImages[angle.key] = val;
       }
+    }
+    const includedImg = productImages.included?.trim();
+    if (includedImg) {
+      cleanedProductImages.included = includedImg;
     }
 
     const invalidNote = defectNotes.find(
@@ -1264,6 +1269,95 @@ export function AdminModelFormClient({
               </div>
             ))}
           </div>
+
+          {/* Foto Kelengkapan (1 frame, opsional) */}
+          {(() => {
+            const includedUrl = productImages.included?.trim() || "";
+            const uploadStatus = angleUploadState.included;
+            const isUploading = Boolean(uploadStatus?.uploading);
+            return (
+              <div className="mt-5 border-t border-[#151618]/10 pt-5">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <h3 className="text-[14px] font-semibold text-[var(--obsidian)]">
+                      Foto Kelengkapan (Opsional)
+                    </h3>
+                    <p className="mt-0.5 text-[12px] text-[var(--charcoal)]">
+                      Unggah 1 foto yang menampilkan seluruh kelengkapan unit.
+                    </p>
+                  </div>
+                  <span className="font-mono text-[11px] text-[var(--charcoal)]">
+                    JPG / PNG / WebP · Maks. 10 MB
+                  </span>
+                </div>
+
+                <div className="mt-3 max-w-[240px] rounded-[14px] border border-[#151618]/12 bg-white/75 p-3.5">
+                  <div className="relative aspect-[4/5] overflow-hidden rounded-[10px] border border-[#151618]/10 bg-gradient-to-b from-[#F2F4F5] to-[#DCE0E3]">
+                    {includedUrl ? (
+                      /* eslint-disable-next-line @next/next/no-img-element */
+                      <img
+                        src={includedUrl}
+                        alt="Foto kelengkapan unit"
+                        className="h-full w-full object-cover"
+                      />
+                    ) : (
+                      <div className="flex h-full flex-col items-center justify-center gap-1.5 px-2 text-center text-[var(--charcoal)]">
+                        <ImageIcon className="h-4 w-4" strokeWidth={1.6} />
+                        <span className="font-mono text-[10px] uppercase tracking-[0.04em]">
+                          {isUploading ? "MENGUNGGAH..." : "BELUM ADA FOTO"}
+                        </span>
+                      </div>
+                    )}
+                  </div>
+
+                  <div className="mt-3 space-y-1.5">
+                    <div className="flex items-center gap-2">
+                      <label className="btn-ghost-light inline-flex h-9 flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-full px-3 text-[12px] font-medium">
+                        <Upload className="h-3.5 w-3.5" strokeWidth={1.6} />
+                        <span>
+                          {isUploading
+                            ? "Mengunggah..."
+                            : includedUrl
+                            ? "Ganti Foto"
+                            : "Unggah Foto"}
+                        </span>
+                        <input
+                          type="file"
+                          accept="image/jpeg,image/png,image/webp"
+                          disabled={isUploading}
+                          className="hidden"
+                          onChange={(e) => {
+                            const f = e.target.files?.[0];
+                            if (f) {
+                              void handleProductAngleUpload("included", f);
+                            }
+                            e.target.value = "";
+                          }}
+                        />
+                      </label>
+
+                      {includedUrl && (
+                        <button
+                          type="button"
+                          onClick={() => handleClearProductAngle("included")}
+                          aria-label="Hapus foto kelengkapan"
+                          className="inline-flex h-9 items-center justify-center rounded-full border border-[#B42318]/25 bg-white px-3 text-[12px] font-medium text-[var(--danger-light)] transition-colors hover:bg-[#FEF3F2]"
+                        >
+                          Hapus
+                        </button>
+                      )}
+                    </div>
+
+                    {uploadStatus?.error && (
+                      <p className="text-[11px] font-medium text-[var(--danger-light)]">
+                        {uploadStatus.error}
+                      </p>
+                    )}
+                  </div>
+                </div>
+              </div>
+            );
+          })()}
         </section>
 
         {/* Section 3: Catatan Kekurangan / Minus (Opsional) */}
