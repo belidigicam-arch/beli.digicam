@@ -8,6 +8,8 @@ import {
   ExternalLink,
   AlertCircle,
   Sparkles,
+  LayoutGrid,
+  Grid3x3,
 } from "lucide-react";
 import { SpecimenFrame } from "./SpecimenFrame";
 import { GalleryLightbox } from "./GalleryExplorer";
@@ -56,6 +58,9 @@ export function ModelDetailClient({
   const [activeAngle, setActiveAngle] =
     useState<(typeof CAMERA_ANGLES)[number]["id"]>("depan");
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+  const [galleryViewMode, setGalleryViewMode] = useState<"large" | "small">(
+    "large"
+  );
 
   const currentAngle =
     CAMERA_ANGLES.find((a) => a.id === activeAngle) ?? CAMERA_ANGLES[0];
@@ -73,7 +78,8 @@ export function ModelDetailClient({
     { label: "Tahun Rilis", value: model.specs.year },
   ];
 
-  const previewGallery = gallery.slice(0, 4);
+  const displayedGallery =
+    galleryViewMode === "small" ? gallery : gallery.slice(0, 4);
   const safeInstagramUrl = getSafeInstagramHref(model.instagram_url);
   const defectNotes = Array.isArray(model.defect_notes)
     ? model.defect_notes
@@ -347,19 +353,63 @@ export function ModelDetailClient({
 
       {/* Hasil Foto Kamera Strip */}
       <section className="mt-14 border-t border-[#151618]/12 pt-10">
-        <div className="flex flex-wrap items-baseline justify-between gap-4">
+        <div className="flex flex-wrap items-center justify-between gap-4">
           <h2 className="font-display text-[32px] font-semibold tracking-[-0.02em] text-[var(--obsidian)] sm:text-[36px]">
             Hasil Foto Kamera
           </h2>
-          <Link
-            href={`/gallery?model=${encodeURIComponent(model.slug)}`}
-            className="btn-ghost-light inline-flex h-9 items-center rounded-full px-4 text-[13px] font-medium"
-          >
-            Lihat Semua {gallery.length} Foto
-          </Link>
+          <div className="flex flex-wrap items-center gap-2.5">
+            {gallery.length > 0 && (
+              <div
+                className="inline-flex items-center rounded-full border border-[#151618]/12 bg-white/70 p-1"
+                role="group"
+                aria-label="Ukuran tampilan hasil foto"
+              >
+                <button
+                  type="button"
+                  onClick={() => setGalleryViewMode("large")}
+                  aria-pressed={galleryViewMode === "large"}
+                  className={`inline-flex h-7 items-center gap-1.5 rounded-full px-3 text-[12px] transition-colors ${
+                    galleryViewMode === "large"
+                      ? "bg-[var(--obsidian)] font-semibold text-[var(--highlight)] shadow-sm"
+                      : "font-medium text-[var(--charcoal)] hover:text-[var(--obsidian)]"
+                  }`}
+                >
+                  <LayoutGrid
+                    className="h-3.5 w-3.5"
+                    strokeWidth={1.7}
+                    aria-hidden="true"
+                  />
+                  <span>Large</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setGalleryViewMode("small")}
+                  aria-pressed={galleryViewMode === "small"}
+                  className={`inline-flex h-7 items-center gap-1.5 rounded-full px-3 text-[12px] transition-colors ${
+                    galleryViewMode === "small"
+                      ? "bg-[var(--obsidian)] font-semibold text-[var(--highlight)] shadow-sm"
+                      : "font-medium text-[var(--charcoal)] hover:text-[var(--obsidian)]"
+                  }`}
+                >
+                  <Grid3x3
+                    className="h-3.5 w-3.5"
+                    strokeWidth={1.7}
+                    aria-hidden="true"
+                  />
+                  <span>Small</span>
+                </button>
+              </div>
+            )}
+            <Link
+              href={`/gallery?model=${encodeURIComponent(model.slug)}`}
+              className="btn-ghost-light inline-flex h-9 items-center rounded-full px-4 text-[13px] font-medium"
+            >
+              Lihat Semua {gallery.length} Foto
+            </Link>
+          </div>
         </div>
 
-        {previewGallery.length === 0 ? (
+        {displayedGallery.length === 0 ? (
           <div className="glass-light mt-5 rounded-[16px] px-6 py-10 text-center">
             <p className="text-[14px] text-[var(--charcoal)]">
               Belum ada sampel foto yang diunggah untuk {brand.name}{" "}
@@ -367,15 +417,25 @@ export function ModelDetailClient({
             </p>
           </div>
         ) : (
-          <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {previewGallery.map((photo, idx) => {
+          <div
+            className={
+              galleryViewMode === "large"
+                ? "mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4"
+                : "mt-6 grid grid-cols-3 gap-2.5 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6"
+            }
+          >
+            {displayedGallery.map((photo, idx) => {
               const num = String(idx + 1).padStart(2, "0");
               return (
                 <button
                   key={photo.id}
                   type="button"
                   onClick={() => setLightboxIndex(idx)}
-                  className="glass-light group flex flex-col rounded-[16px] p-3 text-left transition-all duration-200 hover:-translate-y-0.5 hover:border-white"
+                  className={
+                    galleryViewMode === "large"
+                      ? "glass-light group flex flex-col rounded-[16px] p-3 text-left transition-all duration-200 hover:-translate-y-0.5 hover:border-white"
+                      : "glass-light group flex flex-col rounded-[12px] p-1.5 text-left transition-all duration-200 hover:-translate-y-0.5 hover:border-white"
+                  }
                 >
                   <SpecimenFrame
                     src={photo.image_url}
@@ -384,16 +444,27 @@ export function ModelDetailClient({
                     variant="photo"
                     tone="light"
                     aspectClassName="aspect-[3/4]"
+                    className={
+                      galleryViewMode === "small" ? "rounded-[8px]" : undefined
+                    }
                   />
-                  <div className="mt-3 px-0.5">
-                    <p className="line-clamp-1 text-[14px] font-semibold text-[var(--obsidian)]">
-                      {photo.title}
-                    </p>
-                    <p className="mt-1 font-mono text-[11px] text-[var(--charcoal)]">
-                      {formatIso(photo.exif.iso)} · {photo.exif.aperture} ·{" "}
-                      {photo.exif.shutter}
-                    </p>
-                  </div>
+                  {galleryViewMode === "large" ? (
+                    <div className="mt-3 px-0.5">
+                      <p className="line-clamp-1 text-[14px] font-semibold text-[var(--obsidian)]">
+                        {photo.title}
+                      </p>
+                      <p className="mt-1 font-mono text-[11px] text-[var(--charcoal)]">
+                        {formatIso(photo.exif.iso)} · {photo.exif.aperture} ·{" "}
+                        {photo.exif.shutter}
+                      </p>
+                    </div>
+                  ) : (
+                    <div className="mt-1.5 px-1 pb-0.5">
+                      <p className="line-clamp-1 text-[11px] font-medium text-[var(--obsidian)]">
+                        {photo.title}
+                      </p>
+                    </div>
+                  )}
                 </button>
               );
             })}

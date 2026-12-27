@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState, useCallback } from "react";
-import { ArrowLeft, ArrowRight, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, Grid3x3, LayoutGrid, X } from "lucide-react";
 import { SpecimenFrame } from "./SpecimenFrame";
 import type { Brand, GalleryItem } from "@/types/catalog";
 
@@ -160,6 +160,7 @@ export function GalleryExplorer({
     initialModelSlug
   );
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
+  const [viewMode, setViewMode] = useState<"large" | "small">("large");
 
   const filteredItems = useMemo(() => {
     return items.filter((item) => {
@@ -195,78 +196,113 @@ export function GalleryExplorer({
         </span>
       </div>
 
-      {/* Filter Chips */}
-      <div className="mt-5 flex flex-wrap items-center gap-2.5">
-        <button
-          type="button"
-          onClick={() => {
-            setSelectedBrand("semua");
-            setSelectedModelSlug(undefined);
-            setActiveIndex(null);
-          }}
-          className={`inline-flex h-9 items-center gap-2 rounded-full border px-4 text-[13px] transition-colors ${
-            selectedBrand === "semua" && !selectedModelSlug
-              ? "border-[var(--mist)] bg-white/[0.12] font-semibold text-[var(--highlight)]"
-              : "glass-dark font-medium text-[var(--mist)] hover:border-white/25 hover:text-[var(--highlight)]"
-          }`}
-        >
-          {selectedBrand === "semua" && !selectedModelSlug && (
-            <span
-              className="h-[5px] w-[5px] rounded-full bg-[var(--accent-red)]"
-              aria-hidden="true"
-            />
-          )}
-          <span>Semua ({items.length})</span>
-        </button>
-
-        {brands.map((brand) => {
-          const count = brandCounts.get(brand.slug) ?? 0;
-          if (count === 0) return null;
-          const isActive = !selectedModelSlug && selectedBrand === brand.slug;
-          return (
-            <button
-              key={brand.id}
-              type="button"
-              onClick={() => {
-                setSelectedBrand(brand.slug);
-                setSelectedModelSlug(undefined);
-                setActiveIndex(null);
-              }}
-              className={`inline-flex h-9 items-center gap-2 rounded-full border px-4 text-[13px] transition-colors ${
-                isActive
-                  ? "border-[var(--mist)] bg-white/[0.12] font-semibold text-[var(--highlight)]"
-                  : "glass-dark font-medium text-[var(--mist)] hover:border-white/25 hover:text-[var(--highlight)]"
-              }`}
-            >
-              {isActive && (
-                <span
-                  className="h-[5px] w-[5px] rounded-full bg-[var(--accent-red)]"
-                  aria-hidden="true"
-                />
-              )}
-              <span>
-                {brand.name} ({count})
-              </span>
-            </button>
-          );
-        })}
-
-        {selectedModelSlug && (
+      {/* Filter Chips & View Mode Toggle */}
+      <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
+        <div className="flex flex-wrap items-center gap-2.5">
           <button
             type="button"
             onClick={() => {
-              setSelectedModelSlug(undefined);
               setSelectedBrand("semua");
+              setSelectedModelSlug(undefined);
+              setActiveIndex(null);
             }}
-            className="inline-flex h-9 items-center gap-2 rounded-full border border-[var(--mist)] bg-white/[0.12] px-4 text-[13px] font-semibold text-[var(--highlight)]"
+            className={`inline-flex h-9 items-center gap-2 rounded-full border px-4 text-[13px] transition-colors ${
+              selectedBrand === "semua" && !selectedModelSlug
+                ? "border-[var(--mist)] bg-white/[0.12] font-semibold text-[var(--highlight)]"
+                : "glass-dark font-medium text-[var(--mist)] hover:border-white/25 hover:text-[var(--highlight)]"
+            }`}
           >
-            <span
-              className="h-[5px] w-[5px] rounded-full bg-[var(--accent-red)]"
-              aria-hidden="true"
-            />
-            <span>Filter Model Aktif ×</span>
+            {selectedBrand === "semua" && !selectedModelSlug && (
+              <span
+                className="h-[5px] w-[5px] rounded-full bg-[var(--accent-red)]"
+                aria-hidden="true"
+              />
+            )}
+            <span>Semua ({items.length})</span>
           </button>
-        )}
+
+          {brands.map((brand) => {
+            const count = brandCounts.get(brand.slug) ?? 0;
+            if (count === 0) return null;
+            const isActive = !selectedModelSlug && selectedBrand === brand.slug;
+            return (
+              <button
+                key={brand.id}
+                type="button"
+                onClick={() => {
+                  setSelectedBrand(brand.slug);
+                  setSelectedModelSlug(undefined);
+                  setActiveIndex(null);
+                }}
+                className={`inline-flex h-9 items-center gap-2 rounded-full border px-4 text-[13px] transition-colors ${
+                  isActive
+                    ? "border-[var(--mist)] bg-white/[0.12] font-semibold text-[var(--highlight)]"
+                    : "glass-dark font-medium text-[var(--mist)] hover:border-white/25 hover:text-[var(--highlight)]"
+                }`}
+              >
+                {isActive && (
+                  <span
+                    className="h-[5px] w-[5px] rounded-full bg-[var(--accent-red)]"
+                    aria-hidden="true"
+                  />
+                )}
+                <span>
+                  {brand.name} ({count})
+                </span>
+              </button>
+            );
+          })}
+
+          {selectedModelSlug && (
+            <button
+              type="button"
+              onClick={() => {
+                setSelectedModelSlug(undefined);
+                setSelectedBrand("semua");
+              }}
+              className="inline-flex h-9 items-center gap-2 rounded-full border border-[var(--mist)] bg-white/[0.12] px-4 text-[13px] font-semibold text-[var(--highlight)]"
+            >
+              <span
+                className="h-[5px] w-[5px] rounded-full bg-[var(--accent-red)]"
+                aria-hidden="true"
+              />
+              <span>Filter Model Aktif ×</span>
+            </button>
+          )}
+        </div>
+
+        <div
+          className="inline-flex items-center rounded-full border border-white/15 bg-white/[0.04] p-1"
+          role="group"
+          aria-label="Ukuran tampilan galeri"
+        >
+          <button
+            type="button"
+            onClick={() => setViewMode("large")}
+            aria-pressed={viewMode === "large"}
+            className={`inline-flex h-7 items-center gap-1.5 rounded-full px-3 text-[12px] transition-colors ${
+              viewMode === "large"
+                ? "bg-white/[0.16] font-semibold text-[var(--highlight)] shadow-sm"
+                : "font-medium text-[var(--mist)] hover:text-[var(--highlight)]"
+            }`}
+          >
+            <LayoutGrid className="h-3.5 w-3.5" strokeWidth={1.7} aria-hidden="true" />
+            <span>Large</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => setViewMode("small")}
+            aria-pressed={viewMode === "small"}
+            className={`inline-flex h-7 items-center gap-1.5 rounded-full px-3 text-[12px] transition-colors ${
+              viewMode === "small"
+                ? "bg-white/[0.16] font-semibold text-[var(--highlight)] shadow-sm"
+                : "font-medium text-[var(--mist)] hover:text-[var(--highlight)]"
+            }`}
+          >
+            <Grid3x3 className="h-3.5 w-3.5" strokeWidth={1.7} aria-hidden="true" />
+            <span>Small</span>
+          </button>
+        </div>
       </div>
 
       {/* Photo Grid */}
@@ -280,7 +316,13 @@ export function GalleryExplorer({
           </p>
         </div>
       ) : (
-        <div className="mt-7 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div
+          className={
+            viewMode === "large"
+              ? "mt-7 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3"
+              : "mt-7 grid grid-cols-3 gap-2.5 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6"
+          }
+        >
           {filteredItems.map((item, idx) => {
             const sampleNum = String(idx + 1).padStart(2, "0");
             return (
@@ -288,7 +330,11 @@ export function GalleryExplorer({
                 key={item.id}
                 type="button"
                 onClick={() => setActiveIndex(idx)}
-                className="glass-dark group flex flex-col rounded-[16px] p-3 text-left transition-all duration-200 hover:-translate-y-0.5 hover:border-white/25"
+                className={
+                  viewMode === "large"
+                    ? "glass-dark group flex flex-col rounded-[16px] p-3 text-left transition-all duration-200 hover:-translate-y-0.5 hover:border-white/25"
+                    : "glass-dark group flex flex-col rounded-[12px] p-1.5 text-left transition-all duration-200 hover:-translate-y-0.5 hover:border-white/25"
+                }
               >
                 <SpecimenFrame
                   src={item.image_url}
@@ -298,23 +344,37 @@ export function GalleryExplorer({
                   variant="photo"
                   tone="dark"
                   aspectClassName="aspect-[3/4]"
+                  className={viewMode === "small" ? "rounded-[8px]" : undefined}
                 />
-                <div className="mt-3 px-1 pb-1">
-                  <div className="flex items-center justify-between gap-2">
-                    <h2 className="line-clamp-1 text-[15px] font-semibold text-[var(--highlight)]">
+                {viewMode === "large" ? (
+                  <div className="mt-3 px-1 pb-1">
+                    <div className="flex items-center justify-between gap-2">
+                      <h2 className="line-clamp-1 text-[15px] font-semibold text-[var(--highlight)]">
+                        {item.title}
+                      </h2>
+                      {item.model_name && (
+                        <span className="shrink-0 text-[11px] font-medium text-[var(--mist)]">
+                          {item.model_name}
+                        </span>
+                      )}
+                    </div>
+                    <p className="mt-1 font-mono text-[11px] text-[var(--mist)]">
+                      {formatIso(item.exif.iso)} · {item.exif.aperture} ·{" "}
+                      {item.exif.shutter}
+                    </p>
+                  </div>
+                ) : (
+                  <div className="mt-1.5 px-1 pb-0.5">
+                    <h2 className="line-clamp-1 text-[11px] font-medium text-[var(--highlight)]">
                       {item.title}
                     </h2>
                     {item.model_name && (
-                      <span className="shrink-0 text-[11px] font-medium text-[var(--mist)]">
+                      <p className="line-clamp-1 text-[10px] text-[var(--mist)]/80">
                         {item.model_name}
-                      </span>
+                      </p>
                     )}
                   </div>
-                  <p className="mt-1 font-mono text-[11px] text-[var(--mist)]">
-                    {formatIso(item.exif.iso)} · {item.exif.aperture} ·{" "}
-                    {item.exif.shutter}
-                  </p>
-                </div>
+                )}
               </button>
             );
           })}
